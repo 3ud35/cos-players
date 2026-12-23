@@ -76,10 +76,12 @@
   .tabpanel.active{display:block}
 
   /* --- onglet Personnes rencontrées --- */
-  .pindex{margin:0 0 1.4rem}
+  .pnav .searchrow{position:sticky;top:0;background:var(--bg);padding-bottom:.4rem}
+  .pnav .searchbox{min-width:0;width:100%}
   .pindex h3{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:.9rem 0 .35rem}
-  .pindex .chips{flex-wrap:wrap;overflow:visible;padding:0}
-  .pindex a.chip{text-decoration:none}
+  .pindex .chips{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;overflow:visible;gap:.15rem;padding:0}
+  .pindex a.chip{text-decoration:none;border-color:transparent;background:none;padding:.1rem .5rem;white-space:normal}
+  .pindex a.chip:hover{border-color:var(--accent-soft)}
   .person{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.2rem;align-items:start;background:var(--panel);
     border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:4px;padding:1rem 1.2rem;margin:1rem 0;
     box-shadow:0 1px 3px var(--shadow);scroll-margin-top:4.5rem}
@@ -92,7 +94,7 @@
   a.pl{color:inherit;text-decoration:underline dotted var(--accent-soft);text-underline-offset:.18em}
   a.pl:hover{color:var(--link)}
   @media (max-width:640px){.person{grid-template-columns:1fr}.person img,.noportrait{max-width:11rem}}
-  @media print{.pindex{display:none}}
+  @media print{.pnav{display:none}}
 
   /* --- disposition a deux colonnes --- */
   .layout{display:grid;grid-template-columns:14rem 1fr;gap:2.2rem;align-items:start}
@@ -274,6 +276,13 @@
       position:static;max-height:none;overflow:visible;margin-bottom:1.4rem;
       border:1px solid var(--rule);border-radius:4px;background:var(--panel);padding:.9rem 1rem;
     }
+  }
+  @media (max-width:860px){
+    .tabbar{overflow-x:auto;scrollbar-width:none}
+    .tabbtn{flex:none;white-space:nowrap}
+    .sidebar.pnav{position:sticky;top:3.75rem;z-index:30;background:var(--bg);border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:.5rem 0;margin:0;max-height:34vh;overflow-y:auto}
+    .pindex .chips{flex-direction:row;flex-wrap:wrap}
+    .person{scroll-margin-top:calc(34vh + 4rem)}
   }
   @media (max-width:640px){
     body{font-size:16px}
@@ -1081,13 +1090,19 @@
 <div class="tabpanel" id="tab-personnes" role="tabpanel">
   <h2 class="section">Personnes rencontrées</h2>
   <p class="lead">Chaque fiche rassemble ce que les autres onglets disent de la personne, et rien d'autre.</p>
-  <div class="searchrow">
-    <input type="search" id="psearch" class="searchbox" placeholder="Rechercher quelqu'un..." aria-label="Rechercher quelqu'un">
-    <span class="count" id="pcount"></span>
+  <div class="layout">
+    <aside class="sidebar pnav" aria-label="Menu des personnes">
+      <div class="searchrow">
+        <input type="search" id="psearch" class="searchbox" placeholder="Rechercher..." aria-label="Rechercher quelqu'un">
+        <span class="count" id="pcount"></span>
+      </div>
+      <div class="pindex" id="pindex"></div>
+    </aside>
+    <div>
+      <p class="empty" id="pempty" hidden>Personne de ce nom parmi les rencontres.</p>
+      <div id="people"></div>
+    </div>
   </div>
-  <p class="empty" id="pempty" hidden>Personne de ce nom parmi les rencontres.</p>
-  <div class="pindex" id="pindex"></div>
-  <div id="people"></div>
 </div>
 
 <!-- ================= ONGLET : LE ROMAN ================= -->
