@@ -75,6 +75,25 @@
   .tabpanel{display:none}
   .tabpanel.active{display:block}
 
+  /* --- onglet Personnes rencontrées --- */
+  .pindex{margin:0 0 1.4rem}
+  .pindex h3{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:.9rem 0 .35rem}
+  .pindex .chips{flex-wrap:wrap;overflow:visible;padding:0}
+  .pindex a.chip{text-decoration:none}
+  .person{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.2rem;align-items:start;background:var(--panel);
+    border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:4px;padding:1rem 1.2rem;margin:1rem 0;
+    box-shadow:0 1px 3px var(--shadow);scroll-margin-top:4.5rem}
+  .person h3{margin:0 0 .3rem;color:var(--accent);font-size:1.18rem}
+  .person h4{margin:.8rem 0 0;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+  .person img{width:100%;border-radius:4px;display:block;margin-bottom:.5rem}
+  .person summary{cursor:pointer;color:var(--ink-soft);margin-top:.8rem;font-size:.9rem}
+  .person:target{border-color:var(--accent)}
+  .noportrait{aspect-ratio:3/4;border:1px dashed var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-style:italic;font-size:.85rem;text-align:center}
+  a.pl{color:inherit;text-decoration:underline dotted var(--accent-soft);text-underline-offset:.18em}
+  a.pl:hover{color:var(--link)}
+  @media (max-width:640px){.person{grid-template-columns:1fr}.person img,.noportrait{max-width:11rem}}
+  @media print{.pindex{display:none}}
+
   /* --- disposition a deux colonnes --- */
   .layout{display:grid;grid-template-columns:14rem 1fr;gap:2.2rem;align-items:start}
   .sidebar{
@@ -282,7 +301,7 @@
 <header class="doc">
   <h1>Connaissances des aventuriers</h1>
   <div class="sub">Malédiction de Strahd, tout ce que le groupe a appris, vu ou vécu</div>
-  <div class="meta">Barovie, du 20 octobre au 1er novembre 735</div>
+  <div class="meta">Barovie, du 20 octobre au 4 novembre 735</div>
 </header>
 
 <div class="tabbar" role="tablist">
@@ -290,6 +309,7 @@
   <button class="tabbtn" data-tab="quetes" role="tab" aria-selected="false">Quêtes</button>
   <button class="tabbtn" data-tab="chrono" role="tab" aria-selected="false">Chronologie</button>
   <button class="tabbtn" data-tab="tarokka" role="tab" aria-selected="false">Le tirage du Tarokka</button>
+  <button class="tabbtn" data-tab="personnes" role="tab" aria-selected="false">Personnes rencontrées</button>
   <button class="tabbtn" data-tab="roman" role="tab" aria-selected="false">Le roman</button>
 </div>
 
@@ -866,7 +886,7 @@
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Samedi 21 octobre 735</h3><p class="tl-places">Village de Barovie</p><ul class="tl-ev">
       <li><span class="tl-h">7h35</span><span class="tl-t">Arrivée au village de Barovie.</span></li>
-      <li><span class="tl-h"></span><span class="tl-t">Taverne du Sang sur les Vignes : trois femmes vistani orientent le groupe vers Madame Eva. <span class="tl-q">Quête</span> Escorter Ireena jusqu'à Vallaki, à la demande d'Ismark.</span></li>
+      <li><span class="tl-h"></span><span class="tl-t">Taverne du Sang sur les Vignes : Arik y sert à boire ; trois femmes vistani orientent le groupe vers Madame Eva. <span class="tl-q">Quête</span> Escorter Ireena jusqu'à Vallaki, à la demande d'Ismark.</span></li>
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Dimanche 22 octobre 735</h3><p class="tl-places">Village de Barovie</p><ul class="tl-ev">
       <li><span class="tl-h">8h30</span><span class="tl-t">Taverne du Sang sur les Vignes, puis le commerce de Bildrath.</span></li>
@@ -884,15 +904,17 @@
       <li><span class="tl-h"></span><span class="tl-t">Sur la route de Svalich, une créature masquée d'un crâne tranche une mèche de cheveux de Vrede ; au pont des chutes de Tser, quatre gargouilles attaquent sur l'ordre d'une femme au carnet de cuir.</span></li>
       <li><span class="tl-h">11h</span><span class="tl-t">Une calèche noire aperçue, laissée de côté.</span></li>
       <li><span class="tl-h">12h</span><span class="tl-t">Le Vieux Moulin aperçu ; rencontre de Vasili von Holtz sur la route.</span></li>
-      <li><span class="tl-h">13h</span><span class="tl-t">Arrivée à Vallaki. Église Saint-Andral (Père Lucian, Milivoj). <span class="tl-q">Quête</span> Les os de Saint-Andral. Atelier du fabricant de cercueils Henrik van der Voort ; à 15h, les os sont rendus au Père Lucian.</span></li>
-      <li><span class="tl-h"></span><span class="tl-t">Manoir du bourgmestre, le baron Vargas Vallakovich. <span class="tl-q">Quête</span> Surveiller Dame Fiona Wachter. Auberge de l'Eau Bleue à 16h30 (<span class="tl-q">Quête</span> les livraisons de vin en retard, pour Urwin Martikov), boutique de jouets de Blinsky à 17h30, Rictavio à 18h30.</span></li>
+      <li><span class="tl-h">13h</span><span class="tl-t">Arrivée à Vallaki. Église Saint-Andral (Père Lucian, Milivoj, l'enfant de chœur Yeska). <span class="tl-q">Quête</span> Les os de Saint-Andral. Atelier du fabricant de cercueils Henrik van der Voort ; à 15h, les os sont rendus au Père Lucian. Le même jour, la forge de Wayland.</span></li>
+      <li><span class="tl-h"></span><span class="tl-t">Manoir du bourgmestre, le baron Vargas Vallakovich et son bras droit Izek Strazni. <span class="tl-q">Quête</span> Surveiller Dame Fiona Wachter. Auberge de l'Eau Bleue, tenue par Urwin et Danica Martikov, à 16h30 (<span class="tl-q">Quête</span> les livraisons de vin en retard, pour Urwin Martikov), boutique de jouets de Blinsky à 17h30, Rictavio à 18h30.</span></li>
       <li><span class="tl-h">Nuit</span><span class="tl-t">Vrede rêve d'une femme au manteau rouge penchée sur une maquette de Vallaki.</span></li>
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Mercredi 25 octobre 735</h3><p class="tl-places">Vallaki, lac Zarovich, campement vistani au sud de Vallaki, échoppe de Jenny, Wachterhaus</p><ul class="tl-ev">
       <li><span class="tl-h">8h</span><span class="tl-t">Invitation du baron.</span></li>
+      <li><span class="tl-h"></span><span class="tl-t">Karl et Nikolai Wachter portent au groupe une invitation de leur mère, Dame Fiona Wachter.</span></li>
       <li><span class="tl-h">9h</span><span class="tl-t">Au lac Zarovich, sauvetage d'Arabelle, que Bluto tentait de noyer.</span></li>
-      <li><span class="tl-h">11h</span><span class="tl-t">Campement vistani au sud de Vallaki : Luvash, Arrigal, Kasimir ; un coffre d'électrum en remerciement.</span></li>
+      <li><span class="tl-h">11h</span><span class="tl-t">Campement vistani au sud de Vallaki : Luvash, Arrigal, Kasimir, et le jeune Alexei ; un coffre d'électrum en remerciement.</span></li>
       <li><span class="tl-h">13h30</span><span class="tl-t">Échoppe de Jenny, l'alchimiste hors les murs.</span></li>
+      <li><span class="tl-h">15h30</span><span class="tl-t">Parc des Arasek : Yelena et Gunther Arasek.</span></li>
       <li><span class="tl-h"></span><span class="tl-t">Ce jour-là, les six rejetons vampiriques du grenier du fabricant de cercueils s'évadent en tuant deux gardes.</span></li>
       <li><span class="tl-h">19h</span><span class="tl-t">Dîner à Wachterhaus. <span class="tl-q">Quête</span> Se débarrasser d'Izek Strazni, pour Dame Fiona Wachter.</span></li>
       <li><span class="tl-h">21h</span><span class="tl-t">Devant l'auberge de l'Eau Bleue. <span class="tl-q">Quête</span> Le fils d'une paroissienne, arrêté par le baron.</span></li>
@@ -904,17 +926,17 @@
       <li><span class="tl-h">22h</span><span class="tl-t">Une bête échappée dans les rues : le tigre de Rictavio, maîtrisé sans violence. Rictavio annonce quitter Vallaki pour la tour du lac Baratok.</span></li>
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Vendredi 27 octobre 735</h3><p class="tl-places">Vallaki : place, cimetière Saint-Andral, manoir du bourgmestre</p><ul class="tl-ev">
-      <li><span class="tl-h">11h50</span><span class="tl-t">Festival du Soleil Éclatant, noyé sous l'averse.</span></li>
+      <li><span class="tl-h">11h50</span><span class="tl-t">Festival du Soleil Éclatant, noyé sous l'averse : sur l'estrade, le baron, la baronne Lydia et leur fils Victor ; le garde Lars Kjurls est traîné sur les pavés.</span></li>
       <li><span class="tl-h">14h10</span><span class="tl-t">Au cimetière de Saint-Andral, le groupe exécute Izek Strazni.</span></li>
       <li><span class="tl-h">14h20</span><span class="tl-t">Sur la place, la révolution de Dame Wachter a renversé le baron ; elle remet son manuscrit d'histoire au groupe.</span></li>
       <li><span class="tl-h">14h40</span><span class="tl-t">Manoir du bourgmestre : Ireena retrouvée, Udo Lukovich libéré ; au grenier, Victor Vallakovich s'enfuit.</span></li>
       <li><span class="tl-h">21h</span><span class="tl-t">Coucher à l'auberge de l'Eau Bleue ; niveau 5.</span></li>
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Samedi 28 octobre 735</h3><p class="tl-places">Vallaki, Wachterhaus, pierres anciennes, Vieux Moulin</p><ul class="tl-ev">
-      <li><span class="tl-h">7h</span><span class="tl-t">Visite à Udo Lukovich.</span></li>
-      <li><span class="tl-h">8h20</span><span class="tl-t">Audience chez Dame Wachter.</span></li>
+      <li><span class="tl-h">7h</span><span class="tl-t">Visite à Udo Lukovich, puis à Lars Kjurls et sa petite sœur Elina.</span></li>
+      <li><span class="tl-h">8h20</span><span class="tl-t">Audience chez Dame Wachter, où le groupe fait la connaissance d'Ernst Larnak.</span></li>
       <li><span class="tl-h">11h</span><span class="tl-t">Les pierres anciennes derrière le Vieux Moulin.</span></li>
-      <li><span class="tl-h">11h30</span><span class="tl-t">Combat au Vieux Moulin contre les Guenaudes : un garçon captif est égorgé, une fillette prise en otage, le groupe est terrassé.</span></li>
+      <li><span class="tl-h">11h30</span><span class="tl-t">Combat au Vieux Moulin contre les Guenaudes Morgantha, Bella et Offalia : un garçon captif est égorgé, une fillette prise en otage, le groupe est terrassé.</span></li>
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Dimanche 29 octobre 735</h3><p class="tl-places">Vieux Moulin, château de Ravenloft, Vallaki, campement vistani au sud de Vallaki</p><ul class="tl-ev">
       <li><span class="tl-h">7h</span><span class="tl-t">Réveil au Vieux Moulin. <span class="tl-q">Quête</span> Le marché de la matriarche : trois enfants sous quelques jours ; le groupe refuse.</span></li>
@@ -929,7 +951,7 @@
       <li><span class="tl-h">10h40</span><span class="tl-t">Cinq chasseurs croisés sur la route.</span></li>
       <li><span class="tl-h">11h</span><span class="tl-t">Tour de Khazan : Rictavio révèle être Rudolph von Richten.</span></li>
       <li><span class="tl-h"></span><span class="tl-t">À la sortie de la tour, embuscade des cinq chasseurs : trois loups-garous tués, deux enfuis.</span></li>
-      <li><span class="tl-h">14h</span><span class="tl-t">Vignoble du Magicien des Vins : Davian Martikov, puis l'embuscade des druides et de leurs créatures de brindilles. Domaine repris, famille réinstallée.</span></li>
+      <li><span class="tl-h">14h</span><span class="tl-t">Vignoble du Magicien des Vins : Davian Martikov et les siens (Adrian, Stefania et son mari Dag, Elvir, les petits-enfants Yolanda, Viggo, Martin et Claudiu), puis l'embuscade des druides et de leurs créatures de brindilles. Domaine repris, famille réinstallée.</span></li>
       <li><span class="tl-h">Nuit</span><span class="tl-t">Sous la Petite hutte de Léomund devant le vignoble.</span></li>
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Mardi 31 octobre 735</h3><p class="tl-places">Vignoble, colline d'Antan</p><ul class="tl-ev">
@@ -940,7 +962,7 @@
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Dimanche 1er novembre 735</h3><p class="tl-places">Carrefour, Krezk, tanière des loups-garous, rive nord du lac Baratok</p><ul class="tl-ev">
       <li><span class="tl-h">8h</span><span class="tl-t">Départ avec le convoi de vin d'Adrian et Elvir Martikov ; au carrefour, des empreintes de loups marchant debout.</span></li>
-      <li><span class="tl-h">9h20</span><span class="tl-t">Entrée à Krezk ; travaux au village, cimetière aux tombes fouillées, un nouveau-né qui ne crie pas.</span></li>
+      <li><span class="tl-h">9h20</span><span class="tl-t">Entrée à Krezk, où Dmitri et Anna Krezkov accueillent le groupe ; travaux au village, cimetière aux tombes fouillées, Dimira Yolensky accouche, avec la sage-femme Kretyana, d'un nouveau-né qui ne crie pas.</span></li>
       <li><span class="tl-h">Midi</span><span class="tl-t">Douze coups de cloche à l'abbaye ; déjeuner chez les Krezkov.</span></li>
       <li><span class="tl-h">13h</span><span class="tl-t">Arrivée de l'Abbé, qui relève Ilya. <span class="tl-q">Quête</span> Une robe de mariée pour l'Abbé.</span></li>
       <li><span class="tl-h"></span><span class="tl-t">Achats chez Darovich ; départ sur la piste des loups-garous le long du lac Baratok.</span></li>
@@ -955,7 +977,7 @@
       <li><span class="tl-h">8h</span><span class="tl-t">Réveil dans la tanière : Pérégrine redevient humaine ; le sort de Vrede qui lève les malédictions est sans effet sur elle. Départ pour Krezk avec les huit enfants et Julian ; Zuleika reste dans la caverne.</span></li>
       <li><span class="tl-h">10h</span><span class="tl-t">Arrivée à Krezk (Kassian vient à leur rencontre) ; les enfants sont confiés à Anna et Dmitri Krezkov.</span></li>
       <li><span class="tl-h">11h</span><span class="tl-t">Petit déjeuner chez les Krezkov. <span class="tl-q">Quête</span> Se faire guérir ce soir à l'abbaye.</span></li>
-      <li><span class="tl-h"></span><span class="tl-t">Abbaye Sainte-Markovia : Vasilka, le projet de l'Abbé, la lettre pour le curé de Barovie, l'asile ; Esmeralda d'Avenir est présentée au groupe.</span></li>
+      <li><span class="tl-h"></span><span class="tl-t">Abbaye Sainte-Markovia : à l'entrée, Otto et Zygfrek Bellevue ; dans la cour, Marzena ; Clovin, domestique de l'Abbé ; Vasilka, le projet de l'Abbé, la lettre pour le curé de Barovie, l'asile ; Esmeralda d'Avenir est présentée au groupe.</span></li>
       <li><span class="tl-h"></span><span class="tl-t">Esmeralda d'Avenir lit la prophétie et se joint au groupe ; Ismark revient à l'abbaye ; message de Vrede à Dame Wachter.</span></li>
       <li><span class="tl-h">12h</span><span class="tl-t">Cloche et hurlements des cellules ; repas avec l'Abbé ; l'après-midi, aide aux villageois de Krezk.</span></li>
       <li><span class="tl-h">18h</span><span class="tl-t">Dans la cour, l'Abbé guérit Julian, Pérégrine et Ismark de la lycanthropie.</span></li>
@@ -963,7 +985,7 @@
     </ul></li>
     <li class="tl-day"><h3 class="tl-date">Mardi 3 novembre 735</h3><p class="tl-places">Abbaye Sainte-Markovia, bassin de Krezk, Krezk, Vallaki, route de Krezk</p><ul class="tl-ev">
       <li><span class="tl-h">Nuit</span><span class="tl-t">La Hantise frappe Kassian, Pérégrine et Vrede.</span></li>
-      <li><span class="tl-h">2h</span><span class="tl-t">Ireena appelée au bassin de Krezk : le jeune homme dans l'eau, « Tatyana », la foudre et « Elle est à moi ! ».</span></li>
+      <li><span class="tl-h">2h</span><span class="tl-t">Ireena appelée au bassin de Krezk : Sergei, le jeune homme dans l'eau, « Tatyana », la foudre et « Elle est à moi ! ».</span></li>
       <li><span class="tl-h">7h</span><span class="tl-t">L'Abbé : l'abbaye n'est plus consacrée. Départ pour Vallaki avec Anna Krezkova et Julian.</span></li>
       <li><span class="tl-h">10h</span><span class="tl-t">Vallaki : le père Lucian sur la tombe de sa sœur Lydia ; parc des Arasek ; message de Davian à Urwin ; Dame Wachter.</span></li>
       <li><span class="tl-h">11h</span><span class="tl-t">La robe de mariée, au manoir du baron.</span></li>
@@ -1056,6 +1078,19 @@
   </div>
 </div>
 
+<!-- ================= PERSONNES RENCONTRÉES ================= -->
+<div class="tabpanel" id="tab-personnes" role="tabpanel">
+  <h2 class="section">Personnes rencontrées</h2>
+  <p class="lead">Chaque fiche rassemble ce que les autres onglets disent de la personne, et rien d'autre.</p>
+  <div class="searchrow">
+    <input type="search" id="psearch" class="searchbox" placeholder="Rechercher quelqu'un..." aria-label="Rechercher quelqu'un">
+    <span class="count" id="pcount"></span>
+  </div>
+  <p class="empty" id="pempty" hidden>Personne de ce nom parmi les rencontres.</p>
+  <div class="pindex" id="pindex"></div>
+  <div id="people"></div>
+</div>
+
 <!-- ================= ONGLET : LE ROMAN ================= -->
 <div class="tabpanel" id="tab-roman" role="tabpanel">
   <p class="roman-link">La campagne racontée sous forme de roman. <a href="roman.html" target="_blank" rel="noopener">Ouvrir dans une page à part</a></p>
@@ -1075,7 +1110,7 @@
     set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   };
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbtn'));
-  var panels = { infos: document.getElementById('tab-infos'), quetes: document.getElementById('tab-quetes'), tarokka: document.getElementById('tab-tarokka'), chrono: document.getElementById('tab-chrono'), roman: document.getElementById('tab-roman') };
+  var panels = { infos: document.getElementById('tab-infos'), quetes: document.getElementById('tab-quetes'), tarokka: document.getElementById('tab-tarokka'), chrono: document.getElementById('tab-chrono'), roman: document.getElementById('tab-roman'), personnes: document.getElementById('tab-personnes') };
   // le cadre du roman occupe exactement le reste de la fenêtre : sa barre latérale est visible en entier, sans avoir à faire défiler la page principale
   function fitRoman(){
     var f = document.getElementById('roman-frame');
@@ -1101,6 +1136,100 @@
     var el = document.getElementById(h); if(!el) return null;
     var p = el.closest('.tabpanel'); return p ? p.id.replace('tab-','') : null;
   }
+  // --- personnes rencontrées : fiches construites à partir des autres onglets, puis noms rendus cliquables ---
+  // Pour ajouter quelqu'un : une ligne ici (id = nom du portrait dans portraits/), motif = façons dont la page le nomme.
+  var PEOPLE = [["La route et le manoir Durst", [{"id": "clarek", "n": "Clarek", "re": "Clarek", "img": [], "x": []}, {"id": "rose", "n": "Rose Durst", "re": "Rose(?!\\set\\sThorn\\sDurst,)|Rose\\set\\sThorn", "img": ["rose"], "x": []}, {"id": "thorn", "n": "Thorn Durst", "re": "Thorn", "img": ["thorn"], "x": []}, {"id": "elisabeth", "n": "Elisabeth Durst", "re": "Elisabeth(?:\\sDurst)?", "img": [], "x": []}]], ["Le village de Barovie", [{"id": "ireena", "n": "Ireena Kolyana", "re": "Ireena(?:\\sKolyana)?", "img": ["ireena"], "x": []}, {"id": "ismark", "n": "Ismark Kolyanovich", "re": "Ismark(?:\\sKolyanovich)?", "img": ["ismark"], "x": []}, {"id": "donavich", "n": "Le Père Donavich", "re": "(?:Père\\s)?Donavich", "img": ["donavich"], "x": []}, {"id": "marie", "n": "Marie la Folle", "re": "Marie\\sla\\sFolle|Marie(?!\\sla)", "img": ["marie"], "x": []}, {"id": "bildrath", "n": "Bildrath", "re": "Bildrath", "img": ["bildrath"], "x": []}, {"id": "arik", "n": "Arik", "re": "Arik", "img": ["arik"], "x": [["Il sert à la taverne du Sang sur les Vignes.", "village de Barovie, 21 octobre 735"]]}]], ["Sur les routes et chez les Vistani", [{"id": "eva", "n": "Madame Eva", "re": "Madame\\sEva", "img": ["eva"], "x": []}, {"id": "stanimir", "n": "Stanimir", "re": "Stanimir", "img": ["stanimir"], "x": []}, {"id": "vasili", "n": "Vasili von Holtz", "re": "Vasili(?:\\svon\\sHoltz)?", "img": ["vasili"], "x": []}, {"id": "observatrice", "n": "La femme au carnet de cuir", "re": "femme\\sau\\s(?:teint\\smarmoréen|carnet\\sde\\scuir)", "img": [], "x": []}, {"id": "masquee", "n": "La créature au crâne animal", "re": "créature\\s(?:au\\svisage\\s)?masquée(?:\\sd’un\\scrâne(?:\\sanimal)?|\\sd'un\\scrâne)?", "img": [], "x": []}, {"id": "luvash", "n": "Luvash", "re": "Luvash", "img": ["luvash"], "x": []}, {"id": "arrigal", "n": "Arrigal", "re": "Arrigal", "img": ["arrigal"], "x": []}, {"id": "alexei", "n": "Alexei", "re": "Alexei", "img": ["alexei"], "x": []}, {"id": "arabelle", "n": "Arabelle", "re": "Arabelle", "img": ["arabelle"], "x": []}, {"id": "kasimir", "n": "Kasimir Velikov", "re": "Kasimir(?:\\sVelikov)?", "img": ["kasimir"], "x": []}]], ["Vallaki", [{"id": "lucian", "n": "Le Père Lucian", "re": "(?:[Pp]ère\\s)?Lucian", "img": ["lucian"], "x": []}, {"id": "milivoj", "n": "Milivoj", "re": "Milivoje?", "img": ["milivoj"], "x": []}, {"id": "yeska", "n": "Yeska", "re": "Yeska", "img": ["yeska"], "x": []}, {"id": "henrik", "n": "Henrik van der Voort", "re": "Henrik(?:\\svan\\sder\\sVoort)?|fabricant\\sde\\scercueils", "img": ["henrik"], "x": []}, {"id": "vargas", "n": "Le baron Vargas Vallakovich", "re": "(?:[Bb]aron\\s)?Vargas(?:\\sVallakovich)?|(?<=[Ll]e\\s|du\\s|au\\s|feu\\sle\\s)baron", "img": ["vargas"], "x": []}, {"id": "lydia", "n": "La baronne Lydia Petrovna", "re": "Lydia(?:\\sPetrovna)?|[Bb]aronne", "img": ["lydia"], "x": []}, {"id": "victor", "n": "Victor Vallakovich", "re": "Victor(?:\\sVallakovich)?", "img": ["victor"], "x": []}, {"id": "izek", "n": "Izek Strazni", "re": "Izek(?:\\sStrazni)?", "img": ["izek"], "x": []}, {"id": "urwin", "n": "Urwin Martikov", "re": "Urwin(?:\\sMartikov)?", "img": ["urwin"], "x": []}, {"id": "danika", "n": "Danica Martikov", "re": "Danica(?:\\sMartikov)?", "img": ["danika"], "x": []}, {"id": "blinsky", "n": "Gadof Blinsky", "re": "(?:Gadof\\s)?Blinsky", "img": ["blinsky"], "x": []}, {"id": "richten", "n": "Rudolph von Richten (Rictavio)", "re": "(?:Rudolph\\s)?[Vv]an\\sRichten|Rudolph\\svon\\sRichten|Rictavio", "img": ["richten2", "richten"], "x": []}, {"id": "bluto", "n": "Bluto Krogarov", "re": "Bluto(?:\\sKrogarov)?", "img": ["bluto"], "x": []}, {"id": "jenny", "n": "Jenny", "re": "Jenny", "img": ["jenny"], "x": []}, {"id": "wayland", "n": "Arnold Wayland", "re": "(?:Arnold\\s)?Wayland", "img": ["wayland"], "x": []}, {"id": "gunther", "n": "Gunther Arasek", "re": "Gunther(?:\\sArasek)?|[Pp]arc\\sdes\\sArasek", "img": ["arasek-g"], "x": []}, {"id": "yelena", "n": "Yelena Arasek", "re": "Yelena(?:\\sArasek)?", "img": ["yelena"], "x": []}, {"id": "fiona", "n": "Dame Fiona Wachter", "re": "(?:Dame\\s)?Fiona(?:\\sWachter)?|Dame\\sWachter", "img": ["fiona"], "x": []}, {"id": "karl", "n": "Karl Wachter", "re": "Karl(?:\\sWachter)?", "img": ["karl"], "x": []}, {"id": "nikolai", "n": "Nikolai Wachter", "re": "Nikolai(?:\\sWachter)?", "img": ["nikolai"], "x": []}, {"id": "ernst", "n": "Ernst Larnak", "re": "Ernst(?:\\sLarnak)?", "img": ["ernst"], "x": []}, {"id": "lars", "n": "Lars Kjurls", "re": "Lars(?:\\sKjurls)?", "img": ["lars"], "x": []}, {"id": "elina", "n": "Elina Kjurls", "re": "Elina", "img": [], "x": []}, {"id": "udo", "n": "Udo Lukovich", "re": "Udo(?:\\sLukovich)?", "img": ["udo"], "x": []}]], ["Le Vieux Moulin", [{"id": "morgantha", "n": "Morgantha", "re": "Morgantha|[Mm]atriarche(?!\\sDavian)", "img": ["morgantha"], "x": []}, {"id": "bella", "n": "Bella Dramme-Solaire", "re": "Bella(?:\\sDramme-Solaire)?", "img": ["bella"], "x": [["L'une des trois Guenaudes du Vieux Moulin ; elle a combattu le groupe.", "le Vieux Moulin, 28 octobre 735"]]}, {"id": "offalia", "n": "Offalia Vergigote", "re": "Offalia(?:\\sVergigote)?", "img": ["offalia"], "x": [["L'une des trois Guenaudes du Vieux Moulin ; montée à l'étage pendant le combat, elle a pris un enfant en otage.", "le Vieux Moulin, 28 octobre 735"]]}]], ["Le château de Ravenloft", [{"id": "strahd", "n": "Strahd von Zarovich", "re": "Strahd(?:\\svon\\sZarovich)?", "img": ["strahd"], "x": []}, {"id": "rahadin", "n": "Rahadin", "re": "Rahadin", "img": ["rahadin"], "x": []}]], ["Le vignoble", [{"id": "davian", "n": "Davian Martikov", "re": "Davian(?:\\sMartikov)?", "img": ["davian"], "x": []}, {"id": "adrian", "n": "Adrian Martikov", "re": "Adrian(?:\\sMartikov)?", "img": ["adrian"], "x": []}, {"id": "elvir", "n": "Elvir Martikov", "re": "Elvir(?:\\sMartikov)?", "img": ["elvir"], "x": []}, {"id": "stefania", "n": "Stefania Martikov", "re": "Stefania(?:\\sMartikov)?", "img": ["stefania"], "x": []}, {"id": "dag", "n": "Dag Tomescu", "re": "Dag(?:\\sTomescu)?", "img": ["dag"], "x": []}, {"id": "yolanda", "n": "Yolanda Martikov", "re": "Yolanda", "img": ["yolanda"], "x": []}, {"id": "viggo", "n": "Viggo Martikov", "re": "Viggo", "img": ["viggo"], "x": []}, {"id": "martin", "n": "Martin Martikov", "re": "Martin", "img": ["martin"], "x": []}, {"id": "claudiu", "n": "Claudiu Martikov", "re": "Claudiu", "img": ["claudiu"], "x": []}]], ["Krezk et l'abbaye", [{"id": "dmitri", "n": "Dmitri Krezkov", "re": "(?:Dmitri|Dimitri)(?:\\sKrezkov)?|les\\sKrezkov", "img": ["dmitri"], "x": []}, {"id": "anna", "n": "Anna Krezkova", "re": "Anna(?:\\sKrezkova)?|les\\sKrezkov", "img": ["anna"], "x": []}, {"id": "ilya", "n": "Ilya Krezkov", "re": "Ilya(?:\\sKrezkov)?", "img": ["ilya"], "x": []}, {"id": "kretyana", "n": "Kretyana", "re": "Kretyana", "img": ["kretyana"], "x": []}, {"id": "dimira", "n": "Dimira Yolensky", "re": "Dimira(?:\\sYolensky)?", "img": ["dimira"], "x": []}, {"id": "darovich", "n": "Darovich", "re": "Darovich", "img": ["darovich"], "x": []}, {"id": "abbe", "n": "L'Abbé de Sainte-Markovia", "re": "[Aa]bbé(?:\\sde\\sSainte-Markovia)?", "img": ["abbe"], "x": []}, {"id": "vasilka", "n": "Vasilka", "re": "Vasilka", "img": ["vasilka"], "x": []}, {"id": "marzena", "n": "Marzena Bellevue", "re": "Marzena(?:\\sBellevue)?", "img": ["marzena"], "x": []}, {"id": "clovin", "n": "Clovin Bellevue", "re": "Clovin(?:\\sBellevue)?", "img": ["clovin"], "x": []}, {"id": "otto", "n": "Otto Bellevue", "re": "Otto", "img": ["otto"], "x": []}, {"id": "zygfrek", "n": "Zygfrek Bellevue", "re": "Zygfrek", "img": ["zygfrek"], "x": []}, {"id": "esmeralda", "n": "Esmeralda d'Avenir", "re": "Esmeralda(?:\\sd[’']Avenir)?", "img": ["esmeralda"], "x": []}, {"id": "sergei", "n": "Sergei, apparu dans le bassin", "re": "Sergei", "img": ["sergei"], "x": []}]], ["La tanière des loups-garous", [{"id": "zuleika", "n": "Zuleika", "re": "Zuleika", "img": ["zuleika"], "x": []}, {"id": "kiril", "n": "Kiril", "re": "Kiril", "img": ["kiril"], "x": []}, {"id": "julian", "n": "Julian", "re": "Julian", "img": [], "x": []}]]];
+  (function(){
+    function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+    function rx(src){ return new RegExp('(?<![\\p{L}-])(?:' + src + ')(?![\\p{L}-])', 'u'); }
+    var all = [];
+    PEOPLE.forEach(function(g){ g[1].forEach(function(p){ p.rx = rx(p.re); all.push(p); }); });
+    var sources = [
+      ['Informations', Array.prototype.slice.call(document.querySelectorAll('#infos ul.facts > li'))],
+      ['Quêtes', Array.prototype.slice.call(document.querySelectorAll('#tab-quetes .quest'))],
+      ['Dans la chronologie', Array.prototype.slice.call(document.querySelectorAll('#tab-chrono ul.tl-ev > li'))]
+    ];
+    // une personne « est concernée » si son nom est dans le texte, pas seulement dans la source entre parenthèses
+    function about(node, p){ var c = node.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.src'), function(s){ s.remove(); }); return p.rx.test(c.textContent); }
+    function link(root, self){
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], done = {};
+      while(walker.nextNode()){ if(!walker.currentNode.parentNode.closest('a,h1,h2,h3,summary,button')) nodes.push(walker.currentNode); }
+      nodes.forEach(function(n){
+        var rest = n;
+        while(rest){
+          var best = null, who = null;
+          all.forEach(function(p){
+            if(done[p.id] || p === self) return;
+            var m = p.rx.exec(rest.nodeValue);
+            if(m && (!best || m.index < best.index)){ best = m; who = p; }
+          });
+          if(!best) return;
+          var hit = rest.splitText(best.index); rest = hit.splitText(best[0].length);
+          var a = el('a', 'pl'); a.href = '#p-' + who.id; hit.parentNode.replaceChild(a, hit); a.appendChild(hit);
+          done[who.id] = true;
+        }
+      });
+    }
+    var index = document.getElementById('pindex'), box = document.getElementById('people');
+    PEOPLE.forEach(function(g){
+      index.appendChild(el('h3', '', g[0]));
+      var chips = el('div', 'chips'); index.appendChild(chips);
+      g[1].forEach(function(p){
+        var chip = el('a', 'chip', p.n); chip.href = '#p-' + p.id; chips.appendChild(chip);
+        var card = el('section', 'person'); card.id = 'p-' + p.id;
+        var pic = el('div'), body = el('div'); card.appendChild(pic); card.appendChild(body);
+        if(!p.img.length) pic.appendChild(el('div', 'noportrait', 'Pas de portrait'));
+        p.img.forEach(function(name){ var img = el('img'); img.src = 'portraits/' + name + '.webp'; img.alt = p.n; img.loading = 'lazy'; pic.appendChild(img); });
+        body.appendChild(el('h3', '', p.n));
+        sources.forEach(function(s){
+          var found = s[1].filter(function(node){ return about(node, p); });
+          var extra = s[0] === 'Informations' ? p.x : [];
+          if(!found.length && !extra.length) return;
+          var chrono = s[0] === 'Dans la chronologie', wrap = el(chrono ? 'details' : 'div');
+          wrap.appendChild(el(chrono ? 'summary' : 'h4', '', s[0]));
+          var ul = el('ul', 'facts');
+          extra.forEach(function(x){ var li = el('li', '', x[0] + ' '); li.appendChild(el('span', 'src', x[1])); ul.appendChild(li); });
+          found.forEach(function(node){
+            var li = el('li');
+            if(s[0] === 'Quêtes'){ var q = node.cloneNode(true); q.removeAttribute('id'); li.appendChild(q); }
+            else {
+              if(chrono){ var day = node.closest('.tl-day'); if(day) li.appendChild(el('strong', '', day.querySelector('.tl-date').textContent + ' : ')); }
+              var c = node.cloneNode(true); while(c.firstChild) li.appendChild(c.firstChild);
+            }
+            link(li, p); ul.appendChild(li);
+          });
+          wrap.appendChild(ul); body.appendChild(wrap);
+        });
+        box.appendChild(card);
+      });
+    });
+    var search = document.getElementById('psearch'), pcount = document.getElementById('pcount'), pempty = document.getElementById('pempty');
+    function plain(s){ return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' '); }
+    function filter(){
+      var q = plain(search.value.trim()), n = 0;
+      all.forEach(function(p){
+        var hit = !q || plain(p.n).indexOf(q) !== -1;
+        document.getElementById('p-' + p.id).hidden = !hit;
+        index.querySelector('a[href="#p-' + p.id + '"]').hidden = !hit;
+        if(hit) n++;
+      });
+      Array.prototype.forEach.call(index.querySelectorAll('.chips'), function(c){
+        var none = !c.querySelector('a:not([hidden])'); c.hidden = none; c.previousElementSibling.hidden = none;
+      });
+      pempty.hidden = n > 0;
+      pcount.textContent = q ? n + ' personne' + (n > 1 ? 's' : '') : '';
+    }
+    search.addEventListener('input', filter);
+    // un lien vers une fiche masquée par la recherche l'efface d'abord
+    document.addEventListener('click', function(e){
+      var a = e.target.closest('a[href^="#p-"]'); if(!a) return;
+      var card = document.getElementById(a.getAttribute('href').slice(1));
+      if(card && card.hidden){ search.value = ''; filter(); }
+    }, true);
+    sources.forEach(function(s){ s[1].forEach(function(node){ link(node, null); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('#tab-tarokka p'), function(node){ link(node, null); });
+  })();
+
   tabs.forEach(function(b){
     b.addEventListener('click', function(){ activate(b.getAttribute('data-tab')); window.scrollTo(0, 0); });
   });
