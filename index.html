@@ -94,6 +94,11 @@
   a.pl{color:inherit;text-decoration:underline dotted var(--accent-soft);text-underline-offset:.18em}
   a.pl:hover{color:var(--link)}
   @media (max-width:640px){.person{grid-template-columns:1fr}.person img,.noportrait{max-width:11rem}}
+  @media screen and (min-width:1100px){
+    .wrap{max-width:min(94vw,90rem)}
+    #tab-tarokka .tk-table{max-width:66rem;margin-inline:auto}
+    #tab-personnes .person{grid-template-columns:15rem minmax(0,1fr);gap:1.6rem}
+  }
   @media print{.pnav{display:none}}
 
   /* --- disposition a deux colonnes --- */
