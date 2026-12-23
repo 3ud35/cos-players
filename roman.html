@@ -192,9 +192,10 @@ blockquote p { text-indent: 0; margin: 0 0 .4rem; }
   .toc .t-num { font-size: .8rem; }
   .toc li { font-size: 1.2rem; }
   @media (min-width: 1000px) {
-    body { padding-left: 17.5rem; }
+    /* menu des chapitres collé à la colonne de texte (56rem), l'ensemble centré */
+    body { max-width: 76rem; margin: 0 auto; padding-left: 18.5rem; }
     .sidenav {
-      display: block; position: fixed; top: 0; left: 0; bottom: 0; width: 16.5rem;
+      display: block; position: fixed; top: 0; left: max(0px, calc(50% - 38rem)); bottom: 0; width: 16.5rem;
       overflow-y: auto; padding: 1.4rem 1rem 2rem; background: var(--bg-2);
       border-right: 1px solid var(--rule); scrollbar-width: thin;
     }
